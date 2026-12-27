@@ -14,9 +14,10 @@ All notable changes to this project will be documented in this file.
   (`frStage`, wait/spin calls, probe/beacon counts).
 * Tuned PS5-verified defaults: `wait=0` with a 2 ms GPU-copy safety floor
   (`?copywait=2`), `spin=2`, FontRanges yield/stage delays 3 ms.
-* Autoloader handoff now polls elfldr on HTTP pages (`127.0.0.1:9021`) and
-  navigates as soon as it answers; explicit `?autoloaddelay=`/`?plddelay=`
-  or HTTPS pages keep the fixed 500 ms delay.
+* Autoloader handoff keeps the fixed 500 ms delay by default (explicit
+  `?autoloaddelay=`/`?plddelay=` still overrides); elfldr polling is available
+  as an opt-in diagnostic with `?readypoll=1` but is not the default on the
+  offline AppCache page, where a blocked probe could delay the handoff by 5 s.
 * Staged page now embeds only `boot.fast.min.js`; the readable source and
   retired helper modules are excluded from the AppCache page.
 * Frontend version bumped to 1.0.7 so WebKit AppCache refreshes the pages.

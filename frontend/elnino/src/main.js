@@ -225,13 +225,12 @@ async function main() {
     logger.info(`via elfldr: ${dest}`);
     set_status('Starting autoloader...');
     const go = () => { try { window.location.href = dest; } catch (e) {} };
-    // On HTTP pages (the local AppCache page) probe elfldr and hand off as
-    // soon as it answers. Explicit ?autoloaddelay=/?plddelay= keeps the fixed
-    // wait; HTTPS pages also stay on the fixed wait (mixed-content blocks
-    // fetch to http://127.0.0.1).
+    // The offline app page is served from AppCache, where polling
+    // 127.0.0.1:9021 can fail until its 5 s timeout and delay the handoff.
+    // Keep the proven 500 ms fixed delay as the default; ready-poll is opt-in
+    // with ?readypoll=1 for diagnostics.
     const readyQuery = params.get('readypoll');
-    const useReadyPoll = readyQuery === '1' ||
-      (readyQuery !== '0' && location.protocol === 'http:' && !delayMatch);
+    const useReadyPoll = readyQuery === '1';
     if (useReadyPoll) {
       logger.info('readypoll: waiting for elfldr...');
       const ready = await waitForElfldr(5000);

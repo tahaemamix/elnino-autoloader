@@ -62,8 +62,8 @@ Append to the app's library URL (or to the ElNino page URL when testing in a bro
 | Parameter | Default | Effect |
 | :-------- | :-----: | :----- |
 | `?noautoload=1` or `?nopld=1` | off | Stop after the jailbreak, stay on the result page |
-| `?autoloaddelay=<ms>` or `?plddelay=<ms>` | off (ready-poll) | Force a fixed wait before handing off to elfldr (0-60000); without it HTTP pages poll `127.0.0.1:9021` and attach as soon as it answers |
-| `?readypoll=0` / `1` | HTTP: on, HTTPS: off | Force ready-poll off/on (HTTPS falls back to the 500 ms fixed delay) |
+| `?autoloaddelay=<ms>` or `?plddelay=<ms>` | `500` | Wait before handing off to elfldr (0-60000) |
+| `?readypoll=1` | off | Opt-in diagnostic: poll `127.0.0.1:9021` before the handoff instead of the fixed delay |
 | `?probe9021=1` | off | Diagnostic: probe elfldr after the chain and log the result |
 | `?autoload=<url>` | `file:/data/elnino_autoloader/autoload.elf` | Override the autoloader payload ELF URL |
 | `?livedetail=1` | off | Stream detailed probe/timing logs after the heap-sensitive FontRanges phase |
@@ -76,7 +76,7 @@ ElNino's own timing/tuning switches are also documented in the [ElNino fork READ
 
 ## What changed from upstream ps5-webkit-autoloader
 
-- **v1.0.7:** synced with the latest ElNino fork optimizations: parallel ordered script loading, minified `boot.fast.min.js` default boot (only the minified boot is embedded in the installer), inlined boot helpers with retired `rop.js`/`call.js`/`arena.js`/`userland.js` loads removed, detailed phase timing marks and `[time]` counters, PS5-verified tuned waits/yields (`wait=0` with `?copywait=2` GPU-copy floor, `spin=2`, FontRanges yield/stage `3 ms`), and ready-poll elfldr handoff on HTTP pages (fixed-delay fallback kept); frontend version bumped to 1.0.7.
+- **v1.0.7:** synced with the latest ElNino fork optimizations: parallel ordered script loading, minified `boot.fast.min.js` default boot (only the minified boot is embedded in the installer), inlined boot helpers with retired `rop.js`/`call.js`/`arena.js`/`userland.js` loads removed, detailed phase timing marks and `[time]` counters, PS5-verified tuned waits/yields (`wait=0` with `?copywait=2` GPU-copy floor, `spin=2`, FontRanges yield/stage `3 ms`), and opt-in elfldr ready-poll diagnostic (`?readypoll=1`; the fixed 500 ms handoff delay remains the default for the offline AppCache app); frontend version bumped to 1.0.7.
 - **v1.0.6:** compact autoloader UI (smaller rem-based scale, smaller logo/title/credits, tighter padding) and a log panel that fills the screen; installer page restyled to match (black monochrome theme, monospace font, console-style status/log panel and repair dialog); install-complete instructions highlighted in a bordered banner; frontend version bumped so AppCache refreshes.
 - **v1.0.5:** faster ElNino jailbreak (tighter kernel/FontRanges waits, URL-tunable timing), opt-in live probe/timing logging (`?livedetail=1`), and 500 ms elfldr handoff delay.
 - **v1.0.4:** switched the embedded payload back to the original **Payload Manager v0.6.6** stock theme (no UI theme overrides).
