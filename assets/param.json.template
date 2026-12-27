@@ -1,11 +1,11 @@
 {
-    "titleId": "ELNA00001",
+    "titleId": "TAHA00005",
     "applicationCategoryType": 65536,
     "deeplinkUri": "http://127.0.0.1:18183/app/index.html",
     "localizedParameters": {
         "defaultLanguage": "en-US",
         "en-US": {
-            "titleName": "ElNino eymenhuda's Fork v[[VERSION_PLACEHOLDER]]"
+            "titleName": "@DigiLandSari @tahaemamix.ir 14.XX"
         }
     }
 }
