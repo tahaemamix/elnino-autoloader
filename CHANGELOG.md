@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v1.0.7] - 2026-12-27
+
+### Changed
+* Synced the embedded ElNino page with the latest fork optimizations:
+  parallel script loading with ordered execution, minified
+  `boot.fast.min.js` default boot, inlined boot helpers so `rop.js`,
+  `call.js`, `arena.js` and `userland.js` are no longer loaded, and dead
+  native diagnostics removed.
+* Added detailed phase timing marks and the final `[time] counters:` summary
+  (`frStage`, wait/spin calls, probe/beacon counts).
+* Tuned PS5-verified defaults: `wait=0` with a 2 ms GPU-copy safety floor
+  (`?copywait=2`), `spin=2`, FontRanges yield/stage delays 3 ms.
+* Autoloader handoff now polls elfldr on HTTP pages (`127.0.0.1:9021`) and
+  navigates as soon as it answers; explicit `?autoloaddelay=`/`?plddelay=`
+  or HTTPS pages keep the fixed 500 ms delay.
+* Staged page now embeds only `boot.fast.min.js`; the readable source and
+  retired helper modules are excluded from the AppCache page.
+* Frontend version bumped to 1.0.7 so WebKit AppCache refreshes the pages.
+
 ## [v1.0.6] - 2026-12-26
 
 ### Changed
